@@ -3,58 +3,548 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kontributor SIGAP</title>
-  <meta name="description" content="Kontributor SIGAP — tim penyusun dan pengelola SIGAP.">
+  <title>Kontributor SIGAP — Ruang Arsip Digital</title>
+  <meta name="description" content="Ruang Arsip Digital SIGAP: kontributor, dosen pengampu, struktur tim, alur sistem, dan catatan pembangunan Sistem Informasi Administrasi Surat Jurusan, Fakultas Teknik, Universitas Negeri Gorontalo.">
+  <meta name="theme-color" content="#040915">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <p class="eyebrow">Tim SIGAP</p>
-      <h1>Kontributor SIGAP</h1>
-      <p class="lead">Tim penyusun dan pengelola SIGAP.</p>
-    </div>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="SIGAP, kembali ke beranda">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__word">SIGAP<span class="brand__sub">Arsip Digital</span></span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#beranda" aria-current="location">Beranda</a></li>
+        <li><a href="#dosen-pengampu">Dosen Pengampu</a></li>
+        <li><a href="#struktur-tim">Struktur Tim</a></li>
+        <li><a href="#alur-sistem">Alur Sistem</a></li>
+      </ul>
+
+      <a class="nav-repo" href="https://github.com/zha-fir/Kontributor-SIGAP" target="_blank" rel="noopener noreferrer" aria-label="Buka repository Kontributor-SIGAP di tab baru">
+        <span class="nav-repo__icon" aria-hidden="true"></span>
+        <span>Repository</span>
+      </a>
+    </nav>
   </header>
 
-  <main>
-    <section class="about" aria-labelledby="tentang-sigap">
-      <div class="container">
-        <h2 id="tentang-sigap">Tentang SIGAP</h2>
-        <p>
-          SIGAP adalah sistem informasi milik tim yang membantu pengelolaan
-          dan penyampaian layanan secara cepat dan terpadu.
-        </p>
+  <main id="konten" tabindex="-1">
+    <!-- 1. Hero -->
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy reveal">
+          <p class="hero__inst">
+            <span class="signal-dot" aria-hidden="true"></span>
+            Jurusan Teknik Informatika — Fakultas Teknik — UNG
+          </p>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__title-top">KONTRIBUTOR</span>
+            <span class="hero__title-bottom">SIGAP</span>
+          </h1>
+
+          <p class="hero__lead">Empat mahasiswa Sistem Informasi membangun SIGAP: sistem pengajuan surat jurusan dengan alur disposisi yang tercatat, dari pengajuan daring sampai surat siap diambil.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#struktur-tim">
+              <span>Lihat Struktur Tim</span>
+              <span class="btn__arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+
+          <div class="hero__status">
+            <span class="hero__status-label">Status pengajuan</span>
+            <ul class="status-chips" role="list" aria-label="Status pengajuan dalam SIGAP">
+              <li class="chip chip--diajukan"><span class="chip__dot" aria-hidden="true"></span>DIAJUKAN</li>
+              <li class="chip chip--diproses"><span class="chip__dot" aria-hidden="true"></span>DIPROSES</li>
+              <li class="chip chip--ttd"><span class="chip__dot" aria-hidden="true"></span>MENUNGGU TTD</li>
+              <li class="chip chip--siap"><span class="chip__dot" aria-hidden="true"></span>SIAP DIAMBIL</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="device-stage" aria-hidden="true">
+            <span class="stage-tag">PRATINJAU RUANG ARSIP / SIGAP</span>
+
+            <!-- Laptop -->
+            <div class="device laptop">
+              <div class="laptop__screen">
+                <div class="app">
+                  <div class="app__rail">
+                    <div class="app__brand"><span class="app__brand-mark"></span>SIGAP</div>
+                    <div class="app__nav">
+                      <span class="app__nav-item is-active"><span class="app__nav-dot"></span>Dasbor</span>
+                      <span class="app__nav-item"><span class="app__nav-dot"></span>Pengajuan</span>
+                      <span class="app__nav-item"><span class="app__nav-dot"></span>Antrean</span>
+                      <span class="app__nav-item"><span class="app__nav-dot"></span>Arsip</span>
+                    </div>
+                    <div class="app__rail-foot">TEKNIK INFORMATIKA<small>UNG</small></div>
+                  </div>
+
+                  <div class="app__view">
+                    <div class="app__bar">
+                      <div>
+                        <div class="app__eyebrow">Ruang kerja operator</div>
+                        <div class="app__title">Antrean surat</div>
+                      </div>
+                      <div class="app__avatar">OP</div>
+                    </div>
+
+                    <div class="app__stats">
+                      <div class="stat stat--amber">
+                        <span class="stat__label">DIAJUKAN</span>
+                        <strong>Perlu diperiksa</strong>
+                        <span class="stat__line"></span>
+                      </div>
+                      <div class="stat stat--cyan">
+                        <span class="stat__label">DIPROSES</span>
+                        <strong>Sedang diperiksa</strong>
+                        <span class="stat__line stat__line--wide"></span>
+                      </div>
+                      <div class="stat stat--violet">
+                        <span class="stat__label">MENUNGGU TTD</span>
+                        <strong>Siap ditandatangani</strong>
+                        <span class="stat__line"></span>
+                      </div>
+                    </div>
+
+                    <div class="app__table">
+                      <div class="app__table-head"><span>Daftar antrean</span><span class="app__pill">Terbaru</span></div>
+                      <div class="app__row">
+                        <span class="app__id">SIG-0241</span>
+                        <span class="app__doc">Surat keterangan aktif kuliah</span>
+                        <span class="chip chip--diajukan"><span class="chip__dot"></span>DIAJUKAN</span>
+                      </div>
+                      <div class="app__row">
+                        <span class="app__id">SIG-0238</span>
+                        <span class="app__doc">Surat izin penelitian</span>
+                        <span class="chip chip--diproses"><span class="chip__dot"></span>DIPROSES</span>
+                      </div>
+                      <div class="app__row">
+                        <span class="app__id">SIG-0235</span>
+                        <span class="app__doc">Surat pengantar magang</span>
+                        <span class="chip chip--ttd"><span class="chip__dot"></span>MENUNGGU TTD</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop__base"></div>
+            </div>
+
+            <!-- Tablet -->
+            <div class="device tablet">
+              <div class="tablet__screen">
+                <div class="tablet__bar">
+                  <span>Antrean</span>
+                  <span class="tablet__signal"><i></i><i></i><i></i></span>
+                </div>
+                <div class="tablet__list">
+                  <div class="tablet-item">
+                    <span class="tablet-item__no">01</span>
+                    <div class="tablet-item__body"><strong>Surat aktif kuliah</strong><span class="skeleton skeleton--long"></span></div>
+                    <span class="chip chip--diajukan"><span class="chip__dot"></span>DIAJUKAN</span>
+                  </div>
+                  <div class="tablet-item">
+                    <span class="tablet-item__no">02</span>
+                    <div class="tablet-item__body"><strong>Surat izin penelitian</strong><span class="skeleton skeleton--short"></span></div>
+                    <span class="chip chip--diproses"><span class="chip__dot"></span>DIPROSES</span>
+                  </div>
+                  <div class="tablet-item">
+                    <span class="tablet-item__no">03</span>
+                    <div class="tablet-item__body"><strong>Surat pengantar magang</strong><span class="skeleton skeleton--long"></span></div>
+                    <span class="chip chip--siap"><span class="chip__dot"></span>SIAP DIAMBIL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ponsel -->
+            <div class="device phone">
+              <span class="phone__speaker"></span>
+              <div class="phone__screen">
+                <div class="phone__bar"><span>Pengajuan</span><span class="phone__status"></span></div>
+                <div class="phone__heading">Ajukan surat</div>
+                <div class="phone__field">
+                  <span>Jenis surat</span>
+                  <div class="phone__input">Surat keterangan</div>
+                </div>
+                <div class="phone__field">
+                  <span>Keperluan</span>
+                  <div class="phone__input phone__input--area">Kegiatan akademik</div>
+                </div>
+                <div class="phone__field">
+                  <span>Lampiran</span>
+                  <div class="phone__input phone__input--file">Pilih berkas</div>
+                </div>
+                <div class="phone__cta">Kirim pengajuan</div>
+                <div class="phone__steps"><i></i><i></i><i></i><span>Data surat</span></div>
+              </div>
+              <span class="phone__home"></span>
+            </div>
+
+            <!-- Chip status melayang dan stempel -->
+            <div class="float-chip float-chip--ttd"><span class="chip__dot"></span>MENUNGGU TTD</div>
+            <div class="float-chip float-chip--siap"><span class="chip__dot"></span>SIAP DIAMBIL</div>
+            <div class="mini-stamp"><span>SIGAP</span><strong>TERARSIP</strong></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="members" aria-labelledby="anggota">
-      <div class="container">
-        <h2 id="anggota">Anggota</h2>
-        <ul class="member-grid">
-          <li class="member-card">
-            <span class="initials" aria-hidden="true">ZB</span>
-            <h3>Zhafir Bachri Muhammad :)</h3>
+    <!-- 2. Tentang SIGAP -->
+    <section class="section about" id="tentang" aria-labelledby="tentang-title">
+      <div class="wrap about__grid">
+        <div class="about__intro reveal">
+          <p class="eyebrow"><span>01</span>Tentang SIGAP</p>
+          <h2 id="tentang-title">Satu ruang untuk <span class="text-grad">surat jurusan.</span></h2>
+          <p class="section-lead">SIGAP adalah sistem pengajuan surat jurusan. Mahasiswa mengajukan secara daring, operator mengelola antrean, dan Ketua Jurusan menandatangani surat.</p>
+        </div>
+
+        <ol class="emphasis-panel glass reveal" role="list">
+          <li class="emphasis">
+            <span class="emphasis__no" aria-hidden="true">01</span>
+            <div class="emphasis__body">
+              <h3>Pengajuan daring</h3>
+              <p>Mahasiswa mengisi data dan mengirim pengajuan surat langsung melalui SIGAP.</p>
+            </div>
+            <span class="icon icon--form" aria-hidden="true"></span>
           </li>
-          <li class="member-card">
-            <span class="initials" aria-hidden="true">SA</span>
-            <h3>Siti Ainsha Dunggio</h3>
+          <li class="emphasis">
+            <span class="emphasis__no" aria-hidden="true">02</span>
+            <div class="emphasis__body">
+              <h3>Antrean dan kuota layanan</h3>
+              <p>Pengajuan masuk ke antrean operator dan mengikuti kuota layanan yang tersedia.</p>
+            </div>
+            <span class="icon icon--queue" aria-hidden="true"></span>
           </li>
-          <li class="member-card">
-            <span class="initials" aria-hidden="true">FP</span>
-            <h3>Firmansyah Pontoh</h3>
+          <li class="emphasis">
+            <span class="emphasis__no" aria-hidden="true">03</span>
+            <div class="emphasis__body">
+              <h3>Status sampai siap diambil</h3>
+              <p>Mahasiswa memantau status pengajuan hingga surat siap diambil di jurusan.</p>
+            </div>
+            <span class="icon icon--ready" aria-hidden="true"></span>
           </li>
-          <li class="member-card">
-            <span class="initials" aria-hidden="true">AY</span>
-            <h3>Amelia H. Yalida</h3>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Dosen Pengampu -->
+    <section class="section mentor" id="dosen-pengampu" aria-labelledby="dosen-title">
+      <div class="wrap">
+        <div class="reveal">
+          <article class="mentor__card glass tilt-card">
+            <div class="mentor__art" aria-hidden="true">
+              <div class="dossier">
+                <div class="dossier__head"><span>LEMBAR ARSIP</span><span>02 / AAK</span></div>
+                <div class="dossier__perf"></div>
+                <div class="medal">
+                  <span class="medal__monogram">AAK</span>
+                </div>
+                <div class="dossier__caption">
+                  <span>DOSEN PENGAMPU</span>
+                  <strong>Pemrograman Web Berbasis Framework</strong>
+                </div>
+                <div class="dossier__barcode"></div>
+              </div>
+              <span class="dossier__stamp">PENGAMPU</span>
+            </div>
+
+            <div class="mentor__body">
+              <p class="eyebrow"><span>02</span>Dosen Pengampu</p>
+              <h2 id="dosen-title">Ahmad Azhar Kadim, <span class="mentor__degree">S.Kom., M.Kom.</span></h2>
+              <p class="mentor__role">Dosen Pengampu Pemrograman Web Berbasis Framework</p>
+              <p class="mentor__text">Beliau memberi arahan dan evaluasi selama pengembangan SIGAP.</p>
+              <dl class="mentor__meta">
+                <div>
+                  <dt>Peran</dt>
+                  <dd>Arahan &amp; evaluasi</dd>
+                </div>
+                <div>
+                  <dt>Mata kuliah</dt>
+                  <dd>Pemrograman Web Berbasis Framework</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Struktur Tim -->
+    <section class="section team" id="struktur-tim" aria-labelledby="tim-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>03</span>Struktur Tim</p>
+          <h2 id="tim-title">Empat programmer di balik <span class="text-grad">SIGAP.</span></h2>
+          <p class="section-lead">Satu tim programmer yang membangun SIGAP bersama, dikoordinasikan oleh project manager.</p>
+        </div>
+
+        <div class="reveal">
+          <article class="lead-card glass tilt-card tilt-card--lead">
+            <div class="lead-card__portrait" aria-hidden="true">
+              <span class="portrait__code">PM / 01</span>
+              <span class="portrait__monogram">ZB</span>
+              <div class="portrait__foot">
+                <span class="portrait__bars"></span>
+                <span class="portrait__tag">PM · SIGAP</span>
+              </div>
+            </div>
+
+            <div class="lead-card__body">
+              <p class="role-badge"><span class="role-badge__dot" aria-hidden="true"></span>PROJECT MANAGER &amp; PROGRAMMER</p>
+              <h3>Zhafir Bachri Muhammad</h3>
+              <p>Mengoordinasikan ruang lingkup, pembagian pekerjaan, integrasi, pengujian, dan penyelesaian proyek sambil ikut mengembangkan sistem.</p>
+            </div>
+          </article>
+        </div>
+
+        <ul class="team-grid" role="list">
+          <li class="team-grid__item reveal">
+            <article class="member-card glass tilt-card">
+              <div class="member-card__top">
+                <span class="monogram" aria-hidden="true">SA</span>
+                <span class="member-card__index" aria-hidden="true">NO. 02</span>
+              </div>
+              <p class="role-badge role-badge--simple">PROGRAMMER</p>
+              <h3>Siti Ainsha Dunggio</h3>
+              <p class="member-card__text">Mengembangkan, menguji, dan menyempurnakan fitur SIGAP bersama tim.</p>
+              <div class="member-card__stub" aria-hidden="true">
+                <span class="member-card__code">PRG-02</span>
+                <span class="member-card__barcode"></span>
+              </div>
+            </article>
+          </li>
+          <li class="team-grid__item reveal">
+            <article class="member-card glass tilt-card">
+              <div class="member-card__top">
+                <span class="monogram" aria-hidden="true">FP</span>
+                <span class="member-card__index" aria-hidden="true">NO. 03</span>
+              </div>
+              <p class="role-badge role-badge--simple">PROGRAMMER</p>
+              <h3>Firmansyah Pontoh</h3>
+              <p class="member-card__text">Bekerja bersama tim untuk mengembangkan, menguji, dan menyempurnakan SIGAP.</p>
+              <div class="member-card__stub" aria-hidden="true">
+                <span class="member-card__code">PRG-03</span>
+                <span class="member-card__barcode"></span>
+              </div>
+            </article>
+          </li>
+          <li class="team-grid__item reveal">
+            <article class="member-card glass tilt-card">
+              <div class="member-card__top">
+                <span class="monogram" aria-hidden="true">AY</span>
+                <span class="member-card__index" aria-hidden="true">NO. 04</span>
+              </div>
+              <p class="role-badge role-badge--simple">PROGRAMMER</p>
+              <h3>Amelia H. Yalida</h3>
+              <p class="member-card__text">Turut mengembangkan SIGAP serta menguji dan menyempurnakannya bersama tim.</p>
+              <div class="member-card__stub" aria-hidden="true">
+                <span class="member-card__code">PRG-04</span>
+                <span class="member-card__barcode"></span>
+              </div>
+            </article>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- 5. Alur Sistem -->
+    <section class="section flow-section" id="alur-sistem" aria-labelledby="alur-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span>04</span>Alur Sistem</p>
+          <h2 id="alur-title">Lima titik dalam <span class="text-grad">satu rute surat.</span></h2>
+          <p class="section-lead">Setiap pengajuan melewati lima titik yang sama, dari diajukan hingga siap diambil.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="route-panel glass">
+            <div class="route-panel__head">
+              <span class="route-panel__code">RUTE DISPOSISI / 05 TITIK</span>
+              <span class="route-panel__badge"><span class="signal-dot" aria-hidden="true"></span>Alur berurutan</span>
+            </div>
+
+            <ol class="route" role="list">
+              <li class="route-step">
+                <span class="route-node" aria-hidden="true">01</span>
+                <div class="route-card">
+                  <span class="route-card__actor">Mahasiswa</span>
+                  <h3>Mengajukan surat</h3>
+                  <p>Mahasiswa mengirim pengajuan surat secara daring melalui SIGAP.</p>
+                </div>
+              </li>
+              <li class="route-step">
+                <span class="route-node" aria-hidden="true">02</span>
+                <div class="route-card">
+                  <span class="route-card__actor">Operator</span>
+                  <h3>Memeriksa &amp; revisi</h3>
+                  <p>Operator memeriksa kelengkapan data dan dapat meminta revisi bila ada yang perlu diperbaiki.</p>
+                </div>
+              </li>
+              <li class="route-step">
+                <span class="route-node" aria-hidden="true">03</span>
+                <div class="route-card">
+                  <span class="route-card__actor">Ketua Jurusan</span>
+                  <h3>Menandatangani surat</h3>
+                  <p>Surat yang telah diperiksa ditandatangani oleh Ketua Jurusan.</p>
+                </div>
+              </li>
+              <li class="route-step">
+                <span class="route-node" aria-hidden="true">04</span>
+                <div class="route-card">
+                  <span class="route-card__actor">Operator</span>
+                  <h3>Menandai siap diambil</h3>
+                  <p>Operator menandai surat siap diambil setelah proses tanda tangan selesai.</p>
+                </div>
+              </li>
+              <li class="route-step">
+                <span class="route-node" aria-hidden="true">05</span>
+                <div class="route-card">
+                  <span class="route-card__actor">Mahasiswa</span>
+                  <h3>Mengambil surat</h3>
+                  <p>Mahasiswa mengambil surat di jurusan, dengan foto bukti opsional.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="route-status">
+              <span class="route-status__label">Status yang dipantau</span>
+              <ul class="status-chips" role="list" aria-label="Urutan status pengajuan">
+                <li class="chip chip--diajukan"><span class="chip__dot" aria-hidden="true"></span>DIAJUKAN</li>
+                <li class="chip chip--diproses"><span class="chip__dot" aria-hidden="true"></span>DIPROSES</li>
+                <li class="chip chip--ttd"><span class="chip__dot" aria-hidden="true"></span>MENUNGGU TTD</li>
+                <li class="chip chip--siap"><span class="chip__dot" aria-hidden="true"></span>SIAP DIAMBIL</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Catatan Pembangunan -->
+    <section class="section build" id="catatan" aria-labelledby="catatan-title">
+      <div class="wrap build__grid">
+        <div class="build__intro reveal">
+          <p class="eyebrow"><span>05</span>Catatan Pembangunan</p>
+          <h2 id="catatan-title">Catatan di balik <span class="text-grad">layar SIGAP.</span></h2>
+          <p class="section-lead">SIGAP dibangun dengan Laravel dan Bootstrap. Bagian berikut merangkum komponen utama yang menyusun sistem.</p>
+
+          <div class="spec-slip" aria-hidden="true">
+            <div class="spec-slip__top"><span>KARTU CATATAN</span><span>NO. 05</span></div>
+            <div class="spec-slip__perf"></div>
+            <div class="spec-slip__body">
+              <span class="spec-slip__code">ARSIP DIGITAL / SIGAP</span>
+              <span class="spec-slip__bars"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="build-panel glass reveal">
+          <div class="build-panel__head">
+            <span>INDEX PEMBANGUNAN</span>
+            <span>09 CATATAN</span>
+          </div>
+          <ol class="build-list" role="list">
+            <li class="build-item">
+              <span class="build-item__no" aria-hidden="true">01</span>
+              <div class="build-item__body">
+                <h3>Laravel</h3>
+                <p>Kerangka aplikasi web.</p>
+              </div>
+            </li>
+            <li class="build-item">
+              <span class="build-item__no" aria-hidden="true">02</span>
+              <div class="build-item__body">
+                <h3>Bootstrap</h3>
+                <p>Dasar tampilan antarmuka.</p>
+              </div>
+            </li>
+            <li class="build-item">
+              <span class="build-item__no" aria-hidden="true">03</span>
+              <div class="build-item__body">
+                <h3>Template placeholder</h3>
+                <p>Templat surat yang dikelola admin.</p>
+              </div>
+            </li>
+            <li class="build-item">
+              <span class="build-item__no" aria-hidden="true">04</span>
+              <div class="build-item__body">
+                <h3>PDF surat</h3>
+                <p>Keluaran surat dalam format PDF.</p>
+              </div>
+            </li>
+            <li class="build-item">
+              <span class="build-item__no" aria-hidden="true">05</span>
+              <div class="build-item__body">
+                <h3>Antrean</h3>
+                <p>Urutan pengajuan yang ditangani operator.</p>
+              </div>
+            </li>
+            <li class="build-item">
+              <span class="build-item__no" aria-hidden="true">06</span>
+              <div class="build-item__body">
+                <h3>Kuota layanan</h3>
+                <p>Batas pengajuan layanan yang tersedia.</p>
+              </div>
+            </li>
+            <li class="build-item">
+              <span class="build-item__no" aria-hidden="true">07</span>
+              <div class="build-item__body">
+                <h3>Notifikasi</h3>
+                <p>Pemberitahuan perubahan status pengajuan.</p>
+              </div>
+            </li>
+            <li class="build-item">
+              <span class="build-item__no" aria-hidden="true">08</span>
+              <div class="build-item__body">
+                <h3>Revisi per field</h3>
+                <p>Perbaikan data pada bagian tertentu.</p>
+              </div>
+            </li>
+            <li class="build-item">
+              <span class="build-item__no" aria-hidden="true">09</span>
+              <div class="build-item__body">
+                <h3>Arsip</h3>
+                <p>Penyimpanan surat dan riwayatnya.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Tim SIGAP</p>
+    <div class="footer__watermark" aria-hidden="true">SIGAP</div>
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <a class="brand" href="#beranda" aria-label="SIGAP, kembali ke beranda">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__word">SIGAP<span class="brand__sub">Arsip Digital</span></span>
+        </a>
+        <p>Ruang arsip digital untuk alur surat Jurusan Teknik Informatika.</p>
+      </div>
+
+      <div class="footer__meta">
+        <p class="footer__org">Tim SIGAP · Sistem Informasi<br>Fakultas Teknik, Universitas Negeri Gorontalo</p>
+        <a class="footer__repo" href="https://github.com/zha-fir/Kontributor-SIGAP" target="_blank" rel="noopener noreferrer">
+          <span>Repository Kontributor-SIGAP</span>
+          <span class="footer__arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="wrap footer__bottom">
+      <p>&copy; 2026 Tim SIGAP &middot; Sistem Informasi, Fakultas Teknik, Universitas Negeri Gorontalo.</p>
+      <a class="footer__top" href="#beranda">Kembali ke atas<span class="footer__up" aria-hidden="true"></span></a>
     </div>
   </footer>
 </body>
