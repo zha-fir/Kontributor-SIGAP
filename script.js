@@ -1,12 +1,52 @@
-/* SIGAP — animasi ringan: reveal saat scroll, chip halus lewat CSS, dan penanda navigasi aktif. */
+/* SIGAP — tema terang/gelap anti-kedipan, animasi reveal saat scroll, dan penanda navigasi aktif. */
 (function () {
   'use strict';
 
+  var STORAGE_KEY = 'sigap-theme';
+  var THEME_COLORS = {
+    dark: '#080f24',
+    light: '#eef4fc'
+  };
   var root = document.documentElement;
+  var colorSchemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var reduceMotion = motionQuery ? motionQuery.matches : false;
   var hasObserver = 'IntersectionObserver' in window;
   var animate = hasObserver && !reduceMotion;
+
+  function readSavedTheme() {
+    try {
+      var saved = window.localStorage.getItem(STORAGE_KEY);
+      return saved === 'light' || saved === 'dark' ? saved : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, theme);
+    } catch (error) {
+      // Abaikan bila penyimpanan lokal tidak tersedia (mode privat / kebijakan browser).
+    }
+  }
+
+  function getPreferredTheme() {
+    return readSavedTheme() || (colorSchemeQuery && colorSchemeQuery.matches ? 'light' : 'dark');
+  }
+
+  function applyTheme(theme) {
+    var next = theme === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', THEME_COLORS[next]);
+    }
+    return next;
+  }
+
+  // Terapkan tema sedini mungkin (script berada di <head>) agar tidak terjadi kedipan tema.
+  var activeTheme = applyTheme(getPreferredTheme());
 
   // Kelas hanya dipasang bila animasi aktif, sehingga konten tetap terlihat tanpa JS.
   if (animate) {
@@ -64,6 +104,7 @@
 
   function initActiveNav() {
     var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+    var header = document.querySelector('.site-header');
     if (!links.length) {
       return;
     }
@@ -82,7 +123,11 @@
 
     function update() {
       ticking = false;
-      var marker = window.pageYOffset + window.innerHeight * 0.36;
+      var scrollY = window.pageYOffset;
+      if (header) {
+        header.classList.toggle('is-scrolled', scrollY > 28);
+      }
+      var marker = scrollY + window.innerHeight * 0.36;
       var current = sections[0];
 
       sections.forEach(function (section) {
@@ -115,8 +160,52 @@
     update();
   }
 
+  function initThemeToggle() {
+    var button = document.querySelector('.theme-toggle');
+    var label = button ? button.querySelector('.theme-toggle__label') : null;
+
+    function syncButton(theme) {
+      if (!button) {
+        return;
+      }
+      var isLight = theme === 'light';
+      var actionLabel = isLight ? 'Aktifkan mode gelap' : 'Aktifkan mode terang';
+      button.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+      button.setAttribute('aria-label', actionLabel);
+      button.setAttribute('title', actionLabel);
+      if (label) {
+        label.textContent = isLight ? 'Gelap' : 'Terang';
+      }
+    }
+
+    syncButton(applyTheme(activeTheme));
+
+    if (button) {
+      button.addEventListener('click', function () {
+        activeTheme = applyTheme(activeTheme === 'light' ? 'dark' : 'light');
+        saveTheme(activeTheme);
+        syncButton(activeTheme);
+      });
+    }
+
+    if (colorSchemeQuery) {
+      var onSchemeChange = function (event) {
+        if (!readSavedTheme()) {
+          activeTheme = applyTheme(event.matches ? 'light' : 'dark');
+          syncButton(activeTheme);
+        }
+      };
+      if (colorSchemeQuery.addEventListener) {
+        colorSchemeQuery.addEventListener('change', onSchemeChange);
+      } else if (colorSchemeQuery.addListener) {
+        colorSchemeQuery.addListener(onSchemeChange);
+      }
+    }
+  }
+
   function init() {
     try {
+      initThemeToggle();
       initReveal();
       initActiveNav();
     } catch (error) {
